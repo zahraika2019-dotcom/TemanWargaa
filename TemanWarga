@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TemanWarga — Desa Asri | Asisten AI Inklusif &amp; Layanan Masyarakat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-gentle-bob {
+      animation: gentleBob 3.4s ease-in-out infinite;
+    }
+    html[data-scale="large"] { font-size: 18px; }
+    html[data-scale="xlarge"] { font-size: 20px; }
+  </style>
+</head>
+<body class="bg-[#eef7f4] font-sans text-slate-900 transition-colors duration-200 dark:bg-[#071520] dark:text-slate-100">
+  <div class="flex min-h-screen flex-col lg:flex-row">
+
+    <!-- HEADER MOBILE -->
+    <header class="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-sky-200/80 bg-white/95 px-4 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-950/95">
+      <button type="button" onclick="nav('beranda')" class="flex items-center gap-2 font-display text-base font-extrabold">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-600 text-white">TW</span>
+        <span>TemanWarga</span>
+      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleTheme()" class="rounded-xl border border-sky-200 px-3 py-1.5 text-xs font-bold dark:border-slate-700">
+          Terang/Gelap
+        </button>
+        <button type="button" onclick="toggleMobileSidebar()" class="rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-bold text-white">
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <!-- SIDEBAR KIRI -->
+    <aside id="sidebarNav" class="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-sky-200/80 lg:bg-white lg:p-4 dark:lg:border-slate-800 dark:lg:bg-slate-900">
+      <div>
+        <!-- Brand -->
+        <button type="button" onclick="nav('beranda')" class="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left hover:bg-sky-50 dark:hover:bg-slate-800">
+          <!-- Maskot Mini Si Warga -->
+          <svg width="42" height="42" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" fill="#E0F2FE" />
+            <ellipse cx="40" cy="47" rx="22" ry="20" fill="#0284C7" />
+            <ellipse cx="40" cy="49" rx="14" ry="13" fill="#FFFFFF" />
+            <circle cx="34" cy="39" r="3" fill="#0F172A" />
+            <circle cx="46" cy="39" r="3" fill="#0F172A" />
+            <path d="M35 45C37.5 48 42.5 48 45 45" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M23 29C27 20 53 20 57 29H23Z" fill="#FBBF24" stroke="#B45309" stroke-width="2" />
+          </svg>
+          <div>
+            <p class="font-display text-lg font-extrabold leading-tight text-slate-900 dark:text-white">TemanWarga</p>
+            <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Desa Asri · Layanan Inklusif</p>
+          </div>
+        </button>
+
+        <!-- Menu Navigasi -->
+        <nav class="mt-5 space-y-1" aria-label="Menu utama desa">
+          <button type="button" data-nav="beranda" onclick="nav('beranda')" class="nav-btn flex min-h-[42px] w-full items-center gap-3 rounded-2xl bg-sky-100/90 px-3.5 py-2 text-left text-sm font-semibold text-sky-900 dark:bg-sky-500/20 dark:text-sky-200">
+            <span>Beranda Desa</span>
+          </button>
+          <button type="button" data-nav="tunanetra" onclick="nav('tunanetra')" class="nav-btn flex min-h-[42px] w-full items-center gap-3 rounded-2xl px-3.5 py-2 text-left text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+            <span>Mata AI (Tunanetra)</span>
+          </button>
+          <button type="button" data-nav="teman-tuli" onclick="nav('teman-tuli')" class="nav-btn flex min-h-[42px] w-full items-center gap-3 rounded-2xl px-3.5 py-2 text-left text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+            <span>Suara ke Teks</span>
+          </button>
+          <button type="button" data-nav="informasi" onclick="nav('informasi')" class="nav-btn flex min-h-[42px] w-full items-center gap-3 rounded-2xl px-3.5 py-2 text-left text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+            <span>Info &amp; Agenda Desa</span>
+          </button>
+          <button type="button" data-nav="laporan" onclick="nav('laporan')" class="nav-btn flex min-h-[42px] w-full items-center gap-3 rounded-2xl px-3.5 py-2 text-left text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+            <span>Laporan Desa</span>
+          </button>
+          <button type="button" data-nav="darurat" onclick="nav('darurat')" class="nav-btn flex min-h-[42px] w-full items-center gap-3 rounded-2xl px-3.5 py-2 text-left text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+            <span>Siaga &amp; Relawan</span>
+          </button>
+          <button type="button" data-nav="komunitas" onclick="nav('komunitas')" class="nav-btn flex min-h-[42px] w-full items-center gap-3 rounded-2xl px-3.5 py-2 text-left text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+            <span>Forum Warga</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Kartu Promo Perintah Suara + Profil Warga -->
+      <div class="mt-6 space-y-3">
+        <div class="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-3.5 dark:border-slate-700 dark:from-slate-800 dark:to-slate-800">
+          <p class="font-display text-xs font-extrabold text-slate-900 dark:text-white">Perintah Suara Desa</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+            Ucapkan &ldquo;Buka Mode Tunanetra&rdquo;, &ldquo;Buka Darurat&rdquo;, atau &ldquo;Mode Gelap&rdquo;.
+          </p>
+          <button type="button" id="voiceNavBtn" onclick="toggleVoiceNav()" class="mt-2.5 min-h-[36px] w-full rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-700">
+            Aktifkan Suara
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5 rounded-2xl border border-sky-100 bg-sky-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-800">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-700 text-xs font-extrabold text-white">WH</div>
+          <div class="min-w-0">
+            <p class="truncate text-xs font-bold text-slate-900 dark:text-white">Warga Harapan</p>
+            <p class="truncate text-[11px] text-slate-500 dark:text-slate-300">RW 05 Desa Asri</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- AREA KERJA UTAMA -->
+    <div id="workspace" class="flex min-w-0 flex-1 flex-col">
+
+      <!-- TOP BAR -->
+      <div class="border-b border-sky-200/80 bg-white/85 px-4 py-3 backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-slate-900/85">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-[220px] flex-1 max-w-md">
+            <label for="searchInput" class="sr-only">Cari pengumuman desa atau layanan</label>
+            <input id="searchInput" type="search" oninput="filterVillage(this.value)" placeholder="Cari pengumuman desa, laporan, atau relawan..." class="min-h-[40px] w-full rounded-full border border-sky-200 bg-sky-50/60 px-4 text-sm text-slate-900 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+          </div>
+
+          <!-- Pengaturan Terang/Gelap, Kecerahan, dan Ukuran Teks -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-full border border-sky-200 bg-sky-50/70 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+              <button type="button" id="btnLight" onclick="setTheme('light')" class="min-h-[32px] rounded-full bg-white px-3 text-xs font-bold text-sky-800 shadow-xs">
+                Terang
+              </button>
+              <button type="button" id="btnDark" onclick="setTheme('dark')" class="min-h-[32px] rounded-full px-3 text-xs font-bold text-slate-600 dark:text-slate-200">
+                Gelap
+              </button>
+            </div>
+
+            <div class="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-white px-2.5 py-1 text-xs font-bold dark:border-slate-700 dark:bg-slate-800">
+              <button type="button" onclick="changeBrightness(-5)" aria-label="Gelapkan" class="px-1.5 hover:text-sky-600">-</button>
+              <span id="brightnessVal" class="font-mono">100%</span>
+              <button type="button" onclick="changeBrightness(5)" aria-label="Terangkan" class="px-1.5 hover:text-sky-600">+</button>
+            </div>
+
+            <select aria-label="Ukuran Teks" onchange="setTextScale(this.value)" class="min-h-[34px] rounded-full border border-sky-200 bg-white px-3 text-xs font-bold dark:border-slate-700 dark:bg-slate-800">
+              <option value="normal">Teks Normal</option>
+              <option value="large">Teks Besar</option>
+              <option value="xlarge">Ekstra Besar</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATUS PERINTAH SUARA -->
+      <div id="voiceStatusStrip" class="hidden border-b border-emerald-300 bg-emerald-50 px-6 py-2 text-xs font-semibold text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-100">
+        Mendengarkan perintah suara bahasa Indonesia...
+      </div>
+
+      <!-- KONTEN TENGAH + PANEL KANAN -->
+      <main class="mx-auto w-full max-w-[1380px] flex-1 p-4 sm:p-6">
+        <div class="grid items-start gap-6 xl:grid-cols-12">
+
+          <!-- KOLOM TENGAH -->
+          <div id="mainContent" class="space-y-6 xl:col-span-8">
+
+            <!-- HALAMAN BERANDA DESA ASRI -->
+            <section id="page-beranda" class="page-section space-y-6">
+              <!-- Hero Banner Desa Asri -->
+              <div class="overflow-hidden rounded-3xl border border-sky-200/80 bg-gradient-to-br from-[#e2f2ff] via-[#eef9f5] to-[#ddf5e8] p-5 sm:p-7 dark:border-slate-800 dark:from-[#0f2447] dark:via-[#0d2738] dark:to-[#0c2d27]">
+                <div class="grid items-stretch gap-6 lg:grid-cols-12">
+                    <div class="flex flex-col justify-between lg:col-span-6">
+                      <div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300">Desa Asri · RW 05 Harapan</span>
+                          <button type="button" onclick="nav('informasi')" class="rounded-full border border-sky-200 bg-white/90 px-3 py-1 text-[11px] font-bold text-sky-900 dark:border-slate-700 dark:bg-slate-800 dark:text-sky-200">
+                            Balai Desa Aktif &rarr;
+                          </button>
+                        </div>
+                        <h1 class="mt-4 font-display text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl dark:text-white">
+                          <span id="greetingText">Selamat pagi</span>, <span class="text-sky-700 dark:text-sky-300">Warga Harapan!</span>
+                        </h1>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                          Platform asisten AI ramah desa untuk sahabat tunanetra, teman tuli, serta gotong royong warga RW 05.
+                        </p>
+                      </div>
+                      <div class="mt-6 flex flex-wrap gap-2.5">
+                        <button type="button" onclick="nav('tunanetra')" class="min-h-[44px] rounded-full bg-sky-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700">
+                          Mulai Layanan Desa &rarr;
+                        </button>
+                        <button type="button" onclick="speakDemo('Selamat datang di TemanWarga Desa Asri. Semua layanan siap membantu Anda.')" class="min-h-[44px] rounded-full border border-sky-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 hover:bg-sky-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                          Dengar Sambutan Suara
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Ilustrasi SVG Panorama Desa Asri -->
+                    <div class="relative min-h-[210px] overflow-hidden rounded-2xl border border-sky-200/70 bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-100 lg:col-span-6 dark:border-slate-700 dark:from-[#0c2345] dark:to-[#0c2d2a]">
+                      <svg viewBox="0 0 420 230" fill="none" class="h-full w-full object-cover" aria-hidden="true">
+                        <circle cx="345" cy="46" r="22" class="fill-amber-300" />
+                        <ellipse cx="75" cy="46" rx="28" ry="11" fill="white" opacity="0.9" />
+                        <ellipse cx="220" cy="36" rx="24" ry="9" fill="white" opacity="0.85" />
+                        <path d="M0 155L68 88L142 142L218 76L305 140L376 92L420 128V230H0V155Z" fill="#059669" opacity="0.35" />
+                        <path d="M0 162C95 146 190 158 290 148C345 143 385 148 420 156V230H0V162Z" fill="#10B981" />
+                        <path d="M0 186C110 172 210 180 420 176V230H0V186Z" fill="#059669" />
+                        <path d="M175 230C188 206 232 198 258 182C272 174 264 166 248 164C284 164 306 172 288 186C262 204 228 212 222 230H175Z" fill="#38BDF8" />
+                        <!-- Pendopo Joglo -->
+                        <g transform="translate(278,114)">
+                          <rect x="8" y="34" width="84" height="22" rx="3" fill="#FEF3C7" />
+                          <rect x="14" y="36" width="6" height="20" fill="#92400E" />
+                          <rect x="80" y="36" width="6" height="20" fill="#92400E" />
+                          <path d="M0 36L24 18H76L100 36H0Z" fill="#B45309" />
+                          <path d="M24 18L50 2L76 18H24Z" fill="#92400E" />
+                        </g>
+                        <!-- Pepohonan -->
+                        <rect x="24" y="148" width="6" height="24" fill="#78350F" />
+                        <circle cx="27" cy="140" r="16" fill="#047857" />
+                        <circle cx="42" cy="146" r="12" fill="#059669" />
+                      </svg>
+                      <!-- Maskot Si Warga di Depan Sawah -->
+                      <div class="animate-gentle-bob pointer-events-none absolute bottom-2 left-5">
+                        <svg width="88" height="88" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                          <ellipse cx="40" cy="47" rx="22" ry="20" fill="#0284C7" />
+                          <ellipse cx="40" cy="49" rx="14" ry="13" fill="#FFFFFF" />
+                          <circle cx="34" cy="39" r="3" fill="#0F172A" />
+                          <circle cx="46" cy="39" r="3" fill="#0F172A" />
+                          <path d="M35 45C37.5 48 42.5 48 45 45" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M23 29C27 20 53 20 57 29H23Z" fill="#FBBF24" stroke="#B45309" stroke-width="2" />
+                        </svg>
+                      </div>
+                    </div>
+                </div>
+              </div>
+
+              <!-- Sedang Berjalan di Desa -->
+              <div>
+                <div class="flex items-center justify-between">
+                  <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Sedang Berjalan di Desa</h2>
+                  <button type="button" onclick="nav('laporan')" class="text-xs font-bold text-sky-700 hover:underline dark:text-sky-300">Lihat semua</button>
+                </div>
+                <div class="mt-3 flex flex-col justify-between gap-4 rounded-3xl border border-sky-200/80 bg-gradient-to-r from-sky-50 via-white to-emerald-50 p-4 sm:flex-row sm:items-center dark:border-slate-800 dark:from-[#0f2242] dark:via-slate-900 dark:to-[#0d2827]">
+                  <div class="flex-1">
+                    <p class="font-display text-base font-extrabold text-slate-900 dark:text-white">Pemeliharaan &amp; Aksesibilitas Desa</p>
+                    <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">Fokus terbaru: Perbaikan ubin pemandu trotoar Jl. Melati Raya</p>
+                    <div class="mt-2.5 flex items-center gap-3">
+                      <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-sky-100 dark:bg-slate-800">
+                        <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-sky-500 to-emerald-500"></div>
+                      </div>
+                      <span class="font-mono text-xs font-bold">67%</span>
+                    </div>
+                  </div>
+                  <button type="button" onclick="nav('laporan')" class="min-h-[40px] rounded-full bg-sky-600 px-5 py-2 text-xs font-bold text-white hover:bg-sky-700">
+                    Buka Laporan &rarr;
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4 Kartu Layanan Pastel -->
+              <div>
+                <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Layanan Utama Desa</h2>
+                <div class="mt-3 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+                  <button type="button" onclick="nav('tunanetra')" class="rounded-3xl border border-indigo-200 bg-indigo-50/90 p-4 text-left transition-transform hover:-translate-y-0.5 dark:border-indigo-900 dark:bg-indigo-950/50">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-xs font-extrabold text-white">AI</span>
+                    <p class="mt-3 font-display text-sm font-extrabold">Mata AI</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">Mode Tunanetra</p>
+                  </button>
+                  <button type="button" onclick="nav('teman-tuli')" class="rounded-3xl border border-rose-200 bg-rose-50/90 p-4 text-left transition-transform hover:-translate-y-0.5 dark:border-rose-900 dark:bg-rose-950/50">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-500 text-xs font-extrabold text-white">STT</span>
+                    <p class="mt-3 font-display text-sm font-extrabold">Suara ke Teks</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">Mode Teman Tuli</p>
+                  </button>
+                  <button type="button" onclick="nav('informasi')" class="rounded-3xl border border-emerald-200 bg-emerald-50/90 p-4 text-left transition-transform hover:-translate-y-0.5 dark:border-emerald-900 dark:bg-emerald-950/50">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-600 text-xs font-extrabold text-white">INFO</span>
+                    <p class="mt-3 font-display text-sm font-extrabold">Info Desa</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">4 agenda aktif</p>
+                  </button>
+                  <button type="button" onclick="nav('laporan')" class="rounded-3xl border border-amber-200 bg-amber-50/90 p-4 text-left transition-transform hover:-translate-y-0.5 dark:border-amber-900 dark:bg-amber-950/50">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500 text-xs font-extrabold text-slate-950">LAP</span>
+                    <p class="mt-3 font-display text-sm font-extrabold">Laporan</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">3 laporan warga</p>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- HALAMAN MODE TUNANETRA (MATA AI) -->
+            <section id="page-tunanetra" class="page-section hidden space-y-5 rounded-3xl border border-sky-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h1 class="font-display text-2xl font-extrabold">Mode Tunanetra — Mata AI</h1>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                Kamera hanya aktif jika Anda menekan tombol izin di bawah. Hasil pembacaan dapat diputar ulang lewat suara.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="startCamera()" class="min-h-[44px] rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-700">
+                  Aktifkan Kamera
+                </button>
+                <button type="button" onclick="stopCamera()" class="min-h-[44px] rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold dark:border-slate-700">
+                  Hentikan Kamera
+                </button>
+                <button type="button" onclick="speakDemo('Perhatikan sekitar satu meter di depan terdapat tangga undakan balai desa. Pegangan tangan berada di sisi kanan Anda.')" class="min-h-[44px] rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700">
+                  Bacakan Contoh Panduan Suara
+                </button>
+              </div>
+              <video id="cameraPreview" autoplay playsinline muted class="hidden w-full max-w-md rounded-2xl border border-sky-200 bg-slate-950"></video>
+            </section>
+
+            <!-- HALAMAN MODE TEMAN TULI (SUARA KE TEKS) -->
+            <section id="page-teman-tuli" class="page-section hidden space-y-5 rounded-3xl border border-sky-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h1 class="font-display text-2xl font-extrabold">Mode Teman Tuli — Suara ke Teks</h1>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                Ubah ucapan sekitar menjadi teks berbahasa Indonesia secara langsung menggunakan mikrofon perangkat.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="sttToggleBtn" onclick="toggleSTT()" class="min-h-[44px] rounded-xl bg-emerald-600 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-700">
+                  Mulai Transkripsi Mikrofon
+                </button>
+                <button type="button" onclick="document.getElementById('sttOutput').textContent = 'Belum ada transkripsi.';" class="min-h-[44px] rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold dark:border-slate-700">
+                  Hapus Teks
+                </button>
+              </div>
+              <div id="sttOutput" class="min-h-[140px] rounded-2xl border border-sky-200 bg-sky-50/50 p-4 text-base leading-relaxed dark:border-slate-700 dark:bg-slate-800">
+                Belum ada transkripsi. Tekan tombol Mulai untuk menyimak percakapan.
+              </div>
+            </section>
+
+            <!-- HALAMAN INFO DESA -->
+            <section id="page-informasi" class="page-section hidden space-y-4">
+              <h1 class="font-display text-2xl font-extrabold">Informasi &amp; Agenda Desa Asri</h1>
+              <div id="infoList" class="grid gap-4 md:grid-cols-2">
+                <article class="village-card rounded-3xl border border-sky-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                  <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Kerja Bakti · Minggu, 07.00 WIB</p>
+                  <h2 class="mt-1 font-display text-lg font-bold">Kerja Bakti Saluran Air &amp; Akses Trotoar</h2>
+                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Lokasi: Jl. Melati Raya RT 01–04. Tersedia sarapan hangat di Balai Desa.</p>
+                </article>
+                <article class="village-card rounded-3xl border border-sky-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                  <p class="text-xs font-bold text-sky-700 dark:text-sky-300">Posyandu · Rabu, 08.30 WIB</p>
+                  <h2 class="mt-1 font-display text-lg font-bold">Posyandu Lansia &amp; Layanan Ramah Disabilitas</h2>
+                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Lokasi: Pendopo Balai Desa RW 05. Pemeriksaan tensi, gula darah, dan pendamping isyarat.</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- HALAMAN LAPORAN DESA -->
+            <section id="page-laporan" class="page-section hidden space-y-5 rounded-3xl border border-sky-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h1 class="font-display text-2xl font-extrabold">Laporan Lingkungan Desa</h1>
+              <form onsubmit="submitReport(event)" class="space-y-3">
+                <input id="repTitle" required placeholder="Judul laporan (mis. Lampu jalan gang 3 padam)" class="min-h-[44px] w-full rounded-xl border border-slate-300 px-4 text-sm dark:border-slate-700 dark:bg-slate-800" />
+                <input id="repLoc" required placeholder="Lokasi tepat di desa" class="min-h-[44px] w-full rounded-xl border border-slate-300 px-4 text-sm dark:border-slate-700 dark:bg-slate-800" />
+                <button type="submit" class="min-h-[44px] rounded-xl bg-sky-600 px-5 py-2 text-sm font-bold text-white hover:bg-sky-700">
+                  Kirim Laporan Warga
+                </button>
+              </form>
+              <ul id="reportList" class="space-y-2 border-t border-slate-100 pt-4 text-sm dark:border-slate-800">
+                <li class="rounded-2xl bg-sky-50/70 p-3 dark:bg-slate-800"><strong>Ubin pemandu trotoar terangkat</strong> · Jl. Melati Raya (Status: Diproses)</li>
+                <li class="rounded-2xl bg-sky-50/70 p-3 dark:bg-slate-800"><strong>Lampu penerangan Pos Kamling redup</strong> · RT 02 (Status: Selesai)</li>
+              </ul>
+            </section>
+
+            <!-- HALAMAN SIAGA DARURAT & RELAWAN -->
+            <section id="page-darurat" class="page-section hidden space-y-5 rounded-3xl border border-red-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h1 class="font-display text-2xl font-extrabold text-red-700 dark:text-red-400">Siaga Darurat &amp; Relawan Desa</h1>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                Layanan darurat nasional: <strong>112</strong> · Ambulans: <strong>119</strong> · Posko RW 05: <strong>(021) 555-0195</strong>.
+              </p>
+              <button type="button" onclick="openSosConfirm()" class="min-h-[48px] rounded-2xl bg-red-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-red-700">
+                Kirim Peringatan SOS ke Relawan Desa
+              </button>
+              <div id="sosConfirmBox" class="hidden rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-950 dark:border-red-800 dark:bg-red-950/60 dark:text-red-100">
+                <p class="font-bold">Konfirmasi Peringatan SOS</p>
+                <p class="mt-1 text-xs">Tombol ini hanya meneruskan pesan siaga ke relawan RW 05 (tidak menghubungi 112/119 secara otomatis).</p>
+                <div class="mt-3 flex gap-2">
+                  <button type="button" onclick="confirmSOS(true)" class="rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white">Ya, Kirim SOS</button>
+                  <button type="button" onclick="confirmSOS(false)" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800">Batal</button>
+                </div>
+              </div>
+              <p id="sosStatus" class="text-sm font-semibold text-emerald-700 dark:text-emerald-300"></p>
+            </section>
+
+            <!-- HALAMAN FORUM WARGA -->
+            <section id="page-komunitas" class="page-section hidden space-y-4 rounded-3xl border border-sky-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h1 class="font-display text-2xl font-extrabold">Forum Gotong Royong Desa</h1>
+              <div class="space-y-3">
+                <article class="rounded-2xl border border-sky-100 bg-sky-50/60 p-4 dark:border-slate-700 dark:bg-slate-800">
+                  <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Relawan Pendamping · Ibu Sari</p>
+                  <p class="mt-1 text-sm font-bold">Siap membantu mengantar warga tunanetra ke Posyandu hari Rabu pagi.</p>
+                </article>
+                <article class="rounded-2xl border border-sky-100 bg-sky-50/60 p-4 dark:border-slate-700 dark:bg-slate-800">
+                  <p class="text-xs font-bold text-sky-700 dark:text-sky-300">Ketua Karang Taruna · Mas Andi</p>
+                  <p class="mt-1 text-sm font-bold">Mari ikut kelas dasar Bahasa Isyarat Indonesia (BISINDO) tiap Sabtu sore di Balai Desa.</p>
+                </article>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- KOLOM KANAN: RINGKASAN DESA & RELAWAN SIAGA -->
+          <aside class="space-y-5 xl:col-span-4" aria-label="Ringkasan desa dan relawan">
+            <!-- Progres Desa Asri -->
+            <section class="rounded-3xl border border-sky-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Progres Desa Asri</h2>
+              <div class="mt-4 flex items-center gap-4">
+                <div class="relative flex h-24 w-24 shrink-0 items-center justify-center">
+                  <svg class="h-24 w-24 -rotate-90" viewBox="0 0 88 88" aria-hidden="true">
+                    <circle cx="44" cy="44" r="34" stroke-width="8" fill="none" class="stroke-sky-100 dark:stroke-slate-800" />
+                    <circle cx="44" cy="44" r="34" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="213.6" stroke-dashoffset="70" class="stroke-emerald-500" />
+                  </svg>
+                  <span class="font-mono absolute text-sm font-extrabold">67%</span>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  2 dari 3 laporan warga minggu ini telah tuntas ditangani bersama pengurus RW 05.
+                </p>
+              </div>
+              <div class="mt-4 grid grid-cols-7 gap-1 border-t border-slate-100 pt-3 text-center text-[10px] font-bold dark:border-slate-800">
+                <div><span class="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-sky-600 text-white">&check;</span>Sen</div>
+                <div><span class="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-800">&middot;</span>Sel</div>
+                <div><span class="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-sky-600 text-white">&check;</span>Rab</div>
+                <div><span class="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-800">&middot;</span>Kam</div>
+                <div><span class="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-sky-600 text-white">&check;</span>Jum</div>
+                <div><span class="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-sky-600 text-white">&check;</span>Sab</div>
+                <div><span class="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-sky-600 text-white">&check;</span>Min</div>
+              </div>
+            </section>
+
+            <!-- Relawan Siaga Desa -->
+            <section class="rounded-3xl border border-sky-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Relawan Siaga Desa</h2>
+                <button type="button" onclick="nav('darurat')" class="text-xs font-bold text-sky-700 hover:underline dark:text-sky-300">Semua</button>
+              </div>
+              <ul class="mt-3 space-y-2 text-xs">
+                <li class="flex items-center justify-between rounded-2xl bg-emerald-50/80 p-2.5 dark:bg-emerald-950/40">
+                  <div><p class="font-bold">1. Ibu Sari Wulandari</p><p class="text-[11px] text-slate-500 dark:text-slate-300">Pendamping Tunanetra</p></div>
+                  <span class="font-bold text-emerald-700 dark:text-emerald-300">Siaga</span>
+                </li>
+                <li class="flex items-center justify-between rounded-2xl bg-emerald-50/80 p-2.5 dark:bg-emerald-950/40">
+                  <div><p class="font-bold">2. Mas Andi Pratama</p><p class="text-[11px] text-slate-500 dark:text-slate-300">Juru Bahasa Isyarat</p></div>
+                  <span class="font-bold text-emerald-700 dark:text-emerald-300">Siaga</span>
+                </li>
+                <li class="flex items-center justify-between rounded-2xl p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800">
+                  <div><p class="font-bold">3. Pak Budi Santoso</p><p class="text-[11px] text-slate-500 dark:text-slate-300">Koordinator P3K RW</p></div>
+                  <span class="font-bold text-slate-500">Terjadwal</span>
+                </li>
+              </ul>
+            </section>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Sapaan waktu Indonesia otomatis
+    const jam = new Date().getHours();
+    document.getElementById('greetingText').textContent =
+      jam < 11 ? 'Selamat pagi' : jam < 15 ? 'Selamat siang' : jam < 18 ? 'Selamat sore' : 'Selamat malam';
+
+    // Navigasi antar halaman
+    function nav(pageId) {
+      document.querySelectorAll('.page-section').forEach((el) => el.classList.add('hidden'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === pageId;
+        btn.className = active
+          ? 'nav-btn flex min-h-[42px] w-full items-center gap-3 rounded-2xl bg-sky-100/90 px-3.5 py-2 text-left text-sm font-semibold text-sky-900 dark:bg-sky-500/20 dark:text-sky-200'
+          : 'nav-btn flex min-h-[42px] w-full items-center gap-3 rounded-2xl px-3.5 py-2 text-left text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800';
+      });
+    }
+
+    function toggleMobileSidebar() {
+      const el = document.getElementById('sidebarNav');
+      el.classList.toggle('hidden');
+      el.classList.toggle('fixed');
+      el.classList.toggle('inset-y-0');
+      el.classList.toggle('left-0');
+      el.classList.toggle('z-50');
+      el.classList.toggle('w-64');
+      el.classList.toggle('bg-white');
+      el.classList.toggle('p-4');
+    }
+
+    // Tema Terang / Gelap & Kecerahan
+    let brightness = 100;
+    function syncThemeButtons() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('btnLight').className = dark
+        ? 'min-h-[32px] rounded-full px-3 text-xs font-bold text-slate-300'
+        : 'min-h-[32px] rounded-full bg-white px-3 text-xs font-bold text-sky-800 shadow-xs';
+      document.getElementById('btnDark').className = dark
+        ? 'min-h-[32px] rounded-full bg-indigo-600 px-3 text-xs font-bold text-white shadow-xs'
+        : 'min-h-[32px] rounded-full px-3 text-xs font-bold text-slate-600';
+    }
+    function setTheme(mode) {
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      syncThemeButtons();
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      syncThemeButtons();
+    }
+    function changeBrightness(delta) {
+      brightness = Math.min(115, Math.max(75, brightness + delta));
+      document.getElementById('brightnessVal').textContent = brightness + '%';
+      document.getElementById('workspace').style.filter = brightness === 100 ? '' : 'brightness(' + brightness + '%)';
+    }
+    function setTextScale(scale) {
+      document.documentElement.dataset.scale = scale;
+    }
+
+    // Pencarian sederhana
+    function filterVillage(q) {
+      const term = q.trim().toLowerCase();
+      document.querySelectorAll('.village-card').forEach((card) => {
+        card.style.display = !term || card.textContent.toLowerCase().includes(term) ? '' : 'none';
+      });
+    }
+
+    // Text-to-Speech Bahasa Indonesia
+    function speakDemo(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Kamera Mata AI
+    let camStream = null;
+    async function startCamera() {
+      const video = document.getElementById('cameraPreview');
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = camStream;
+        video.classList.remove('hidden');
+      } catch {
+        speakDemo('Izin kamera belum diberikan oleh browser.');
+      }
+    }
+    function stopCamera() {
+      if (camStream) camStream.getTracks().forEach((t) => t.stop());
+      camStream = null;
+      document.getElementById('cameraPreview').classList.add('hidden');
+    }
+
+    // Suara ke Teks & Perintah Suara Offline (Web Speech API)
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let sttRec = null;
+    let navRec = null;
+
+    function toggleSTT() {
+      const btn = document.getElementById('sttToggleBtn');
+      const out = document.getElementById('sttOutput');
+      if (!SpeechRec) {
+        out.textContent = 'Browser belum mendukung Web Speech API.';
+        return;
+      }
+      if (sttRec) {
+        sttRec.stop();
+        sttRec = null;
+        btn.textContent = 'Mulai Transkripsi Mikrofon';
+        return;
+      }
+      sttRec = new SpeechRec();
+      sttRec.lang = 'id-ID';
+      sttRec.continuous = true;
+      sttRec.onresult = (e) => {
+        const text = Array.from(e.results).map((r) => r[0].transcript).join(' ');
+        out.textContent = text;
+      };
+      sttRec.start();
+      btn.textContent = 'Hentikan Transkripsi';
+    }
+
+    function toggleVoiceNav() {
+      const strip = document.getElementById('voiceStatusStrip');
+      const btn = document.getElementById('voiceNavBtn');
+      if (!SpeechRec) return;
+      if (navRec) {
+        navRec.stop();
+        navRec = null;
+        strip.classList.add('hidden');
+        btn.textContent = 'Aktifkan Suara';
+        return;
+      }
+      navRec = new SpeechRec();
+      navRec.lang = 'id-ID';
+      navRec.continuous = true;
+      navRec.onresult = (e) => {
+        const cmd = e.results[e.results.length - 1][0].transcript.toLowerCase();
+        strip.textContent = 'Perintah terdengar: "' + cmd + '"';
+        if (cmd.includes('tunanetra') || cmd.includes('mata')) nav('tunanetra');
+        else if (cmd.includes('tuli') || cmd.includes('teks')) nav('teman-tuli');
+        else if (cmd.includes('darurat') || cmd.includes('relawan')) nav('darurat');
+        else if (cmd.includes('laporan')) nav('laporan');
+        else if (cmd.includes('info') || cmd.includes('agenda')) nav('informasi');
+        else if (cmd.includes('beranda')) nav('beranda');
+        else if (cmd.includes('gelap')) setTheme('dark');
+        else if (cmd.includes('terang')) setTheme('light');
+      };
+      navRec.start();
+      strip.classList.remove('hidden');
+      btn.textContent = 'Matikan Suara';
+    }
+
+    // Laporan & SOS
+    function submitReport(e) {
+      e.preventDefault();
+      const title = document.getElementById('repTitle').value.trim();
+      const loc = document.getElementById('repLoc').value.trim();
+      if (!title || !loc) return;
+      const li = document.createElement('li');
+      li.className = 'rounded-2xl bg-sky-50/70 p-3 dark:bg-slate-800';
+      li.innerHTML = '<strong>' + title.replace(/</g, '&lt;') + '</strong> · ' + loc.replace(/</g, '&lt;') + ' (Status: Baru Dikirim)';
+      document.getElementById('reportList').prepend(li);
+      e.target.reset();
+    }
+
+    function openSosConfirm() {
+      document.getElementById('sosConfirmBox').classList.remove('hidden');
+    }
+    function confirmSOS(accepted) {
+      document.getElementById('sosConfirmBox').classList.add('hidden');
+      if (accepted) {
+        document.getElementById('sosStatus').textContent = 'Peringatan SOS dicatat dan diteruskan ke koordinator relawan RW 05.';
+      }
+    }
+  </script>
+</body>
+</html>
